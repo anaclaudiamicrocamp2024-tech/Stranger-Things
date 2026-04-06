@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hawkins Archive | Mural</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="mural-body">
+
+    <div id="flashlight" style="--x: 50%; --y: 50%;"></div>
+
+    <nav class="hawkins-nav">
+        <a href="index.html">01. Gate</a>
+        <a href="mural.html" style="color: var(--st-red);">02. Mural</a>
+        <a href="personagens.html">03. RPG</a>
+    </nav>
+
+    <div class="corkboard" id="board">
+        <h2 class="mural-title">CLASSIFICADO: CASO BYERS</h2>
+
+        <div class="evidence-note" style="top: 50px; left: 80px; transform: rotate(-2deg);">
+            <div class="pin"></div>
+            <p><strong>WILL BYERS</strong></p>
+            <p>Desaparecido na Mirkwood. Bicicleta recuperada.</p>
+        </div>
+
+        <div class="evidence-note" style="top: 150px; left: 400px; transform: rotate(3deg);">
+            <div class="pin"></div>
+            <p><strong>LABORATÓRIO</strong></p>
+            <p>Nível 4: Queda de energia e brecha confirmada.</p>
+        </div>
+
+        <div class="evidence-note" style="top: 350px; left: 200px; transform: rotate(-1deg);">
+            <div class="pin"></div>
+            <p><strong>TESTEMUNHA</strong></p>
+            <p>Relatos de "luzes conversando" na casa dos Byers.</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Movimento da Lanterna
+        document.addEventListener('mousemove', e => {
+            document.documentElement.style.setProperty('--x', e.clientX + 'px');
+            document.documentElement.style.setProperty('--y', e.clientY + 'px');
+        });
+
+        // 2. Sistema de Arrastar (Drag and Drop)
+        const notes = document.querySelectorAll('.evidence-note');
+        let activeNote = null;
+        let offset = { x: 0, y: 0 };
+        let topZ = 100;
+
+        notes.forEach(note => {
+            note.addEventListener('mousedown', e => {
+                activeNote = note;
+                const rect = note.getBoundingClientRect();
+                offset.x = e.clientX - rect.left;
+                offset.y = e.clientY - rect.top;
+                
+                topZ++;
+                note.style.zIndex = topZ;
+                note.style.cursor = 'grabbing';
+            });
+        });
+
+        document.addEventListener('mousemove', e => {
+            if (!activeNote) return;
+            const board = document.getElementById('board').getBoundingClientRect();
+            
+            // Calcula posição relativa ao mural
+            let x = e.clientX - offset.x - board.left;
+            let y = e.clientY - offset.y - board.top;
+
+            activeNote.style.left = x + 'px';
+            activeNote.style.top = y + 'px';
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (activeNote) {
+                activeNote.style.cursor = 'grab';
+                activeNote = null;
+            }
+        });
+    </script>
+</body>
+</html>

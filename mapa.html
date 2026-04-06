@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>The Hawkins Archive - Hawkins Tour</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para o Mapa */
+        .map-container {
+            position: relative;
+            width: 900px;
+            height: 600px;
+            margin: 50px auto;
+            background: url('caminho_para_seu_mapa_antigo.jpg') no-repeat center;
+            background-size: cover;
+            border: 15px solid #3d2b1f; /* Moldura de madeira */
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        .hotspot {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(231, 29, 35, 0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid white;
+        }
+
+        .hotspot:hover {
+            transform: scale(1.5);
+            box-shadow: 0 0 20px #e71d23;
+            background: #e71d23;
+        }
+
+        /* Posicionamento dos pontos (ajuste conforme sua imagem) */
+        #lab { top: 20%; left: 80%; }
+        #starcourt { top: 60%; left: 40%; }
+        #mirkwood { top: 75%; left: 15%; }
+
+        .location-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: black;
+            padding: 2px 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            display: none;
+        }
+
+        .hotspot:hover .location-label {
+            display: block;
+        }
+    </style>
+</head>
+<body class="map-body">
+
+    <h1 class="st-title">HAWKINS TOUR</h1>
+    <p style="text-align: center;">Clique nos pontos para ouvir os arredores...</p>
+
+    <div class="map-container">
+        <div id="lab" class="hotspot" onclick="playEnvSound('lab')">
+            <span class="location-label">Laboratório Nacional</span>
+        </div>
+
+        <div id="starcourt" class="hotspot" onclick="playEnvSound('mall')">
+            <span class="location-label">Shopping Starcourt</span>
+        </div>
+
+        <div id="mirkwood" class="hotspot" onclick="playEnvSound('forest')">
+            <span class="location-label">Floresta de Mirkwood</span>
+        </div>
+    </div>
+
+    <audio id="snd-lab" src="sounds/lab_alarm.mp3"></audio>
+    <audio id="snd-mall" src="sounds/80s_mall.mp3"></audio>
+    <audio id="snd-forest" src="sounds/creepy_forest.mp3"></audio>
+
+    <script>
+        function playEnvSound(type) {
+            // Para todos os sons antes de tocar o novo
+            document.querySelectorAll('audio').forEach(audio => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+            
+            // Toca o som selecionado
+            const sound = document.getElementById(`snd-${type}`);
+            if (sound) sound.play();
+        }
+    </script>
+
+</body>
+</html>

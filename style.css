@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@700&family=VT323&family=Special+Elite&display=swap');
+
+:root {
+    --st-red: #e71d23;
+    --st-black: #050505;
+    --glow: 0 0 15px var(--st-red);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--st-black);
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Lanterna: corrigida para não bloquear cliques */
+#flashlight {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: radial-gradient(circle 150px at var(--x, 50%) var(--y, 50%), transparent 10%, rgba(0,0,0,0.98) 100%);
+}
+
+/* Mundo Invertido */
+body.upside-down {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Menu de Navegação Organizado */
+.hawkins-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background: rgba(0,0,0,0.9);
+    border-bottom: 3px solid var(--st-red);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.hawkins-nav a {
+    color: white;
+    text-decoration: none;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.hawkins-nav a:hover {
+    color: var(--st-red);
+    text-shadow: var(--glow);
+}
+
+/* Título Stranger Things */
+.st-title {
+    font-family: 'Crimson Text', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: var(--st-red);
+    text-align: center;
+    text-shadow: var(--glow);
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin: 40px 0;
+}
+
+/* Grid de Personagens e Bestiário */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Cards de RPG */
+.rpg-card {
+    background: #f4e1c1;
+    color: #222;
+    padding: 20px;
+    border: 5px double #3d2b1f;
+    font-family: 'Special Elite', cursive;
+}

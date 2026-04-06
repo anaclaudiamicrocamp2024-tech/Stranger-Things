@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>The Hawkins Archive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="flashlight"></div>
+
+    <nav class="hawkins-nav">
+        <a href="index.html">01. Gate</a>
+        <a href="mural.html">02. Mural</a>
+        <a href="personagens.html">03. RPG</a>
+        <a href="bestiario.html">04. Lab</a>
+        <a href="mapa.html">05. Tour</a>
+        <a href="trilha.html">06. Walkman</a>
+        <a href="teorias.html">07. Club</a>
+        <a href="contato.html">08. Luzes</a>
+    </nav>
+
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 80vh;">
+        <h1 class="st-title">THE HAWKINS ARCHIVE</h1>
+        <p style="font-family: 'VT323'; font-size: 1.5rem; color: #888;">"ALGUMAS PORTAS NUNCA DEVERIAM SER ABERTAS"</p>
+        
+        <button id="gate-btn" onclick="toggleWorld()" 
+                style="margin-top: 40px; padding: 15px 30px; background: none; border: 2px solid var(--st-red); color: var(--st-red); font-family: 'VT323'; font-size: 1.8rem; cursor: pointer; box-shadow: var(--glow);">
+            ABRIR O PORTAL
+        </button>
+    </div>
+
+    <script>
+        // Lanterna sem lag
+        document.addEventListener('mousemove', e => {
+            document.body.style.setProperty('--x', e.clientX + 'px');
+            document.body.style.setProperty('--y', e.clientY + 'px');
+        });
+
+        function toggleWorld() {
+            document.body.classList.toggle('upside-down');
+        }
+    </script>
+</body>
+</html>
